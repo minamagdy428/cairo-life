@@ -1,5 +1,5 @@
 // CAIRO LIFE — service worker (offline first)
-const CACHE = 'cairolife-v3';
+const CACHE = 'cairolife-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,8 @@ const ASSETS = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
+  './man.glb',
+  './woman.glb',
 ];
 
 self.addEventListener('install', (event) => {
