@@ -28,7 +28,22 @@ html, body {
   overscroll-behavior: none;
 }
 
-#app { position: fixed; inset: 0; overflow: hidden; }
+/* portrait-first design stage: a fixed 390x844 stage, scaled to fit the window.
+   On a phone it fills the screen; inside itch's 640x360 landscape iframe it plays as a
+   centred portrait column with dark letterbox bars (Fullscreen gives the big view). */
+#app {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 390px;
+  height: 844px;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--ink);
+}
+body { background: #05070c; }
 #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 
 .hidden { display: none !important; }
@@ -126,7 +141,7 @@ html, body {
   font-size: 13px;
   padding: 9px 16px;
   border-radius: 12px;
-  max-width: 78vw;
+  max-width: 78cqw;
   text-align: center;
   animation: toastIn 0.22s ease-out;
 }
@@ -218,6 +233,7 @@ html, body {
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   background: rgba(4, 7, 12, 0.78);
   backdrop-filter: blur(10px);
@@ -230,7 +246,7 @@ html, body {
 /* start */
 .brand { text-align: center; max-width: 520px; }
 .brand h1 {
-  font-size: clamp(34px, 11vw, 62px);
+  font-size: clamp(26px, 13cqw, 62px);
   margin: 0;
   letter-spacing: 4px;
   background: linear-gradient(180deg, #ffe9ae, #e0a83c 70%, #b97b23);
@@ -239,7 +255,7 @@ html, body {
   color: transparent;
   font-weight: 900;
 }
-.brand h2 { font-size: clamp(18px, 5.5vw, 26px); margin: 4px 0 10px; color: var(--txt); font-weight: 700; }
+.brand h2 { font-size: clamp(15px, 6.5cqw, 26px); margin: 4px 0 10px; color: var(--txt); font-weight: 700; }
 .brand p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 16px; }
 
 .start-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; align-items: center; }
@@ -273,7 +289,8 @@ button { font-family: inherit; cursor: pointer; }
 /* character select */
 #charScreen { place-items: end center; padding-bottom: calc(14px + var(--safe-b)); background: linear-gradient(180deg, rgba(4, 7, 12, 0.15) 0%, rgba(4, 7, 12, 0.55) 45%, rgba(4, 7, 12, 0.95) 100%); backdrop-filter: none; }
 .char-panel {
-  width: min(520px, 100%);
+  width: 100%;
+  max-width: 520px;
   background: var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -294,15 +311,20 @@ button { font-family: inherit; cursor: pointer; }
 }
 .opt.active { border-color: var(--gold); background: rgba(245, 200, 91, 0.2); color: #fff; font-weight: 700; }
 .swatches .opt { width: 30px; height: 30px; padding: 0; border-radius: 50%; border-width: 1px; }
-.opts.swatches { gap: 7px; flex-wrap: nowrap; }
+.opts.swatches { gap: 7px; flex-wrap: wrap; }
 .swatches .opt.active { box-shadow: 0 0 0 2px var(--gold) inset, 0 0 0 2px rgba(245, 200, 91, 0.5); }
 .char-panel .primary { width: 100%; margin-top: 6px; }
+
+
+
+
+
 
 /* phone */
 #phone { z-index: 30; background: rgba(3, 5, 10, 0.72); }
 .phone-frame {
   width: min(420px, 100%);
-  max-height: 86vh;
+  max-height: 86cqh;
   background: linear-gradient(180deg, #131a27, #0a0e16);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -392,7 +414,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* travel cinematic */
 #travel { z-index: 40; background: radial-gradient(120% 90% at 50% 20%, #14243a 0%, #05070c 75%); }
-.trip { width: min(460px, 92vw); text-align: center; }
+.trip { width: min(460px, 92cqw); text-align: center; }
 .trip-title { font-size: 20px; font-weight: 800; color: var(--gold); }
 .trip-sub { font-size: 14px; color: var(--txt); margin: 6px 0 18px; }
 .trip-road {
@@ -408,7 +430,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* loading */
 #loading { z-index: 60; background: #06080e; }
-.load-wrap { text-align: center; width: min(360px, 84vw); }
+.load-wrap { text-align: center; width: min(360px, 84cqw); }
 .load-title { font-size: 26px; letter-spacing: 6px; color: var(--gold); font-weight: 900; }
 .load-sub { font-size: 13px; color: var(--muted); margin: 10px 0 16px; }
 .load-bar { height: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
