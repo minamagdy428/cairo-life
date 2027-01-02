@@ -1,5 +1,5 @@
 // CAIRO LIFE — service worker (offline first)
-const CACHE = 'cairolife-v13';
+const CACHE = 'cairolife-v14';
 const ASSETS = [
   './',
   './index.html',
