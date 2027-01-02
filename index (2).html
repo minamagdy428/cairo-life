@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1220" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="description" content="CAIRO LIFE — حياة القاهرة: لعبة 3D مجانية على الموبايل. سوّق في وسط البلد، اشتغل، وسافر بين محافظات مصر." />
+<title>CAIRO LIFE — حياة القاهرة</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="chip money"><span class="lbl">فلوسك</span><span id="money">9,999,999,999</span><span class="cur">ج.م</span></div>
+      <div class="chip city"><span id="cityName">القاهرة</span><span class="sep">·</span><span id="lvl">مستوى 1</span></div>
+    </div>
+
+    <div class="chip goal"><span class="lbl">هدفك</span><span id="goalName">عربية أحسن</span><i id="goalFill"></i><span id="goalPct">0%</span></div>
+
+    <canvas id="minimap" width="150" height="150"></canvas>
+
+    <div id="mission" class="hidden">
+      <div class="m-title" id="missionTitle">مهمة</div>
+      <div class="m-sub"><span id="missionText">—</span><span id="missionDist" class="dist">—</span></div>
+    </div>
+
+    <div id="speedo" class="hidden">
+      <div class="sp-num"><span id="speedVal">0</span><span class="sp-unit">كم/س</span></div>
+      <div class="sp-bar"><i id="speedBar"></i></div>
+      <div class="sp-fuel">بنزين <i id="fuelBar"></i></div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <!-- ============ touch controls ============ -->
+  <div id="controls" class="hidden">
+    <div id="stick"><div id="knob"></div></div>
+    <div class="btns">
+      <button id="btnCar" class="rbtn" type="button" aria-label="دخول وخروج العربية"><svg viewBox="0 0 24 24"><path d="M3 13l2-5h14l2 5v4h-2v2h-2v-2H7v2H5v-2H3z"/><circle cx="7" cy="13.5" r="1"/><circle cx="17" cy="13.5" r="1"/></svg></button>
+      <button id="btnPhone" class="rbtn" type="button" aria-label="التليفون"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></button>
+      <button id="btnHorn" class="rbtn small" type="button" aria-label="كلاكس"><svg viewBox="0 0 24 24"><path d="M4 10h3l5-4v12l-5-4H4z"/><path d="M15.5 9a4 4 0 010 6"/><path d="M18 6.5a7.5 7.5 0 010 11"/></svg></button>
+      <button id="btnRun" class="rbtn small" type="button" aria-label="جري"><svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M11 21l2.5-5.5L10 12l1-4 4 2 3 1"/><path d="M10 12l-3 2-1 5"/></svg></button>
+    </div>
+    <div class="pedals" id="pedals">
+      <button id="btnGas" class="pedal gas" type="button">بنزين</button>
+      <button id="btnBrake" class="pedal brake" type="button">فرامل</button>
+    </div>
+  </div>
+
+  <!-- ============ phone ============ -->
+  <div id="phone" class="overlay hidden">
+    <div class="phone-frame">
+      <div class="phone-head">
+        <span class="ph-time" id="phTime">8:00</span>
+        <span class="ph-title">تليفون القاهرة</span>
+        <button id="phoneClose" class="x" type="button">✕</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="work" type="button">مكتب عمل القاهرة</button>
+        <button class="tab" data-tab="travel" type="button">وصّلني سفر</button>
+        <button class="tab" data-tab="goals" type="button">أهدافي</button>
+      </div>
+      <div class="phone-body">
+        <section id="tab-work" class="tabpane">
+          <div class="pane-head">
+            <div class="rank" id="rankName">متدرب</div>
+            <div class="xpwrap"><div class="xpbar"><i id="xpFill"></i></div><span id="xpText">0 / 100 XP</span></div>
+          </div>
+          <div id="jobs" class="jobs"></div>
+        </section>
+        <section id="tab-goals" class="tabpane hidden">
+          <div class="pane-head"><div class="rank">أهدافك — اشتغل واشتري</div></div>
+          <div id="goals" class="goals"></div>
+        </section>
+        <section id="tab-travel" class="tabpane hidden">
+          <div class="pane-head"><div class="rank">تاكسي سفر — من وإلى أي محافظة</div></div>
+          <label class="field">من
+            <select id="fromCity"></select>
+          </label>
+          <label class="field">إلى
+            <select id="toCity"></select>
+          </label>
+          <div class="quote" id="quote">اختار المدينة اللي رايحها</div>
+          <button id="travelGo" class="primary" type="button">اطلب تاكسي سفر</button>
+          <div class="hint">السعر بيتخصم من فلوسك، والتاكسي بياخدك على الطريق السريع.</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ travel cinematic ============ -->
+  <div id="travel" class="overlay hidden">
+    <div class="trip">
+      <div class="trip-title" id="tripTitle">على الطريق السريع</div>
+      <div class="trip-sub" id="tripSub">القاهرة ← الجيزة</div>
+      <div class="trip-road"><i id="tripFill"></i><span class="trip-car" id="tripCar">🚕</span></div>
+      <div class="trip-stats"><span id="tripKm">0 كم</span><span id="tripLeft">—</span></div>
+    </div>
+  </div>
+
+  <!-- ============ start screen ============ -->
+  <div id="start" class="overlay screen">
+    <div class="brand">
+      <h1>CAIRO LIFE</h1>
+      <h2>حياة القاهرة</h2>
+      <p>تبدأ من وسط البلد قريب من التحرير. تمشي، تسوق، تشتغل، وتكبر في القاهرة.</p>
+    </div>
+    <div class="start-actions">
+      <button id="btnPlay" class="primary big" type="button">ابدأ اللعب</button>
+      <button id="btnInstall" class="ghost hidden" type="button">ثبّت اللعبة على الموبايل</button>
+      <button id="btnReset" class="tiny" type="button">ابدأ من الأول</button>
+    </div>
+    <div class="foot">مجانية · تشتغل أوفلاين بعد أول فتح · تحكم لمس وكيبورد</div>
+  </div>
+
+  <!-- ============ character select ============ -->
+  <div id="charScreen" class="overlay screen hidden">
+    <div class="char-panel">
+      <h3>اختار شخصيتك</h3>
+      <div class="row">
+        <span class="row-lbl">الشخصية</span>
+        <div class="opts" id="optGender">
+          <button class="opt active" data-v="boy" type="button">ولد</button>
+          <button class="opt" data-v="girl" type="button">بنت</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="row-lbl">لون البشرة</span>
+        <div class="opts swatches" id="optSkin"></div>
+      </div>
+      <div class="row">
+        <span class="row-lbl">الهدوم</span>
+        <div class="opts swatches" id="optOutfit"></div>
+      </div>
+      <div class="row">
+        <span class="row-lbl">الشعر</span>
+        <div class="opts swatches" id="optHair"></div>
+      </div>
+      <button id="btnStart" class="primary big" type="button">يلا ننزل الشارع</button>
+    </div>
+  </div>
+
+  <!-- ============ loading ============ -->
+  <div id="loading" class="overlay screen">
+    <div class="load-wrap">
+      <div class="load-title">CAIRO LIFE</div>
+      <div class="load-sub">بنجهّز القاهرة...</div>
+      <div class="load-bar"><i id="loadFill"></i></div>
+      <div class="load-note" id="loadNote">أول مرة بتحمّل اللعبة — بعد كده بتشتغل أوفلاين.</div>
+    </div>
+  </div>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
