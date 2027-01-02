@@ -25,6 +25,8 @@
       <div class="chip city"><span id="cityName">القاهرة</span><span class="sep">·</span><span id="lvl">مستوى 1</span></div>
     </div>
 
+    <div class="chip goal"><span class="lbl">هدفك</span><span id="goalName">عربية أحسن</span><i id="goalFill"></i><span id="goalPct">0%</span></div>
+
     <canvas id="minimap" width="150" height="150"></canvas>
 
     <div id="mission" class="hidden">
@@ -67,6 +69,7 @@
       <div class="tabs">
         <button class="tab active" data-tab="work" type="button">مكتب عمل القاهرة</button>
         <button class="tab" data-tab="travel" type="button">وصّلني سفر</button>
+        <button class="tab" data-tab="goals" type="button">أهدافي</button>
       </div>
       <div class="phone-body">
         <section id="tab-work" class="tabpane">
@@ -75,6 +78,10 @@
             <div class="xpwrap"><div class="xpbar"><i id="xpFill"></i></div><span id="xpText">0 / 100 XP</span></div>
           </div>
           <div id="jobs" class="jobs"></div>
+        </section>
+        <section id="tab-goals" class="tabpane hidden">
+          <div class="pane-head"><div class="rank">أهدافك — اشتغل واشتري</div></div>
+          <div id="goals" class="goals"></div>
         </section>
         <section id="tab-travel" class="tabpane hidden">
           <div class="pane-head"><div class="rank">تاكسي سفر — من وإلى أي محافظة</div></div>

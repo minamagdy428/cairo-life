@@ -15,7 +15,47 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-html, body {
+html, .chip.goal {
+  position: absolute;
+  top: 58px;
+  right: 12px;
+  left: auto;
+  max-width: 62%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(9,14,24,0.72);
+  border: 1px solid rgba(217,161,59,0.35);
+  font-size: 11px;
+  color: #f0e2c0;
+}
+.chip.goal .lbl { opacity: 0.65; }
+.chip.goal i {
+  display: block;
+  width: 46px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d9a13b var(--p, 0%), rgba(255,255,255,0.18) var(--p, 0%));
+}
+.goals { display: grid; gap: 10px; }
+.goal-card {
+  border: 1px solid rgba(217,161,59,0.28);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(12,18,30,0.7);
+}
+.goal-card .g-top { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #f3e7c8; }
+.goal-card .g-desc { font-size: 11px; opacity: 0.7; margin: 4px 0 6px; }
+.goal-card .g-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.goal-card .g-bar i { display: block; height: 100%; background: linear-gradient(90deg,#d9a13b,#f0c26a); }
+.goal-card .g-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; }
+.goal-card button { border: 0; border-radius: 8px; padding: 7px 12px; font-weight: 700; background: #d9a13b; color: #20180a; }
+.goal-card button:disabled { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.5); }
+.goal-card.owned { border-color: rgba(70,200,130,0.5); }
+
+body {
   margin: 0;
   padding: 0;
   height: 100%;
